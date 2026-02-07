@@ -1,0 +1,140 @@
+<!-- 
+
+<div class="login-container">
+  <div class="login-card">
+    <h2>Welcome Back 👋</h2>
+    <p>Please login to your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      
+      <div class="input-group">
+        <input
+          type="email"
+          formControlName="email"
+          required
+          autocomplete="email"
+        />
+        <label>Email</label>
+      </div>
+
+      <small
+        *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        class="error"
+      >
+        Please enter a valid email address
+      </small>
+
+      
+      <div class="input-group">
+        <input
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          required
+          autocomplete="current-password"
+        />
+        <label>Password</label>
+
+        <span class="toggle" (click)="hidePassword = !hidePassword">
+          {{ hidePassword ? '👁️' : '🙈' }}
+        </span>
+      </div>
+
+      <small
+        *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        class="error"
+      >
+        Password must be at least 6 characters
+      </small>
+
+      
+      <small class="error" *ngIf="firebaseError">
+        {{ firebaseError }}
+      </small>
+
+     
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid || loading"
+      >
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <p class="footer">
+      Don’t have an account?
+      <a routerLink="/registration">Register</a>
+    </p>
+  </div>
+</div> -->
+
+<div class="login-container">
+  <div class="login-card">
+    <h2>Welcome Back 👋</h2>
+    <p>Please login to your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- Email -->
+      <div class="input-group">
+        <input
+          type="email"
+          formControlName="email"
+          required
+          autocomplete="email"
+        />
+        <label>Email</label>
+      </div>
+
+      <small
+        *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        class="error"
+      >
+        Please enter a valid email address
+      </small>
+
+      <!-- Password -->
+      <div class="input-group">
+        <input
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          required
+          autocomplete="current-password"
+        />
+        <label>Password</label>
+
+        <span class="toggle" (click)="hidePassword = !hidePassword">
+          {{ hidePassword ? '👁️' : '🙈' }}
+        </span>
+      </div>
+
+      <small
+        *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        class="error"
+      >
+        Password must be at least 6 characters
+      </small>
+
+      <!-- Firebase Error -->
+      <small class="error" *ngIf="firebaseError">
+        {{ firebaseError }}
+      </small>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid || loading"
+      >
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <p class="footer">
+      Don’t have an account?
+      <a routerLink="/registration">Register</a>
+    </p>
+  </div>
+</div>
+

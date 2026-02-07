@@ -1,0 +1,97 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2>Create Account ✨</h2>
+    <p>Register to get started</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <!-- Name -->
+      <div class="input-group">
+        <input type="text" formControlName="name" required />
+        <label>Full Name</label>
+      </div>
+      <small
+        *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched"
+        class="error"
+      >
+        Name must be at least 3 characters
+      </small>
+
+      <!-- Email -->
+      <div class="input-group">
+        <input type="email" formControlName="email" required />
+        <label>Email</label>
+      </div>
+      <small
+        *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+        class="error"
+      >
+        Enter a valid email
+      </small>
+
+      <!-- Phone -->
+      <div class="input-group">
+        <input type="text" formControlName="phone" required />
+        <label>Phone Number</label>
+      </div>
+      <small
+        *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched"
+        class="error"
+      >
+        Enter a valid 10-digit phone number
+      </small>
+
+      <!-- Password -->
+      <div class="input-group">
+        <input
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          required
+        />
+        <label>Password</label>
+        <span class="toggle" (click)="hidePassword = !hidePassword">
+          {{ hidePassword ? '👁️' : '🙈' }}
+        </span>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="input-group">
+        <input
+          [type]="hideConfirmPassword ? 'password' : 'text'"
+          formControlName="confirmPassword"
+          required
+        />
+        <label>Confirm Password</label>
+        <span class="toggle" (click)="hideConfirmPassword = !hideConfirmPassword">
+          {{ hideConfirmPassword ? '👁️' : '🙈' }}
+        </span>
+      </div>
+
+      <!-- Password mismatch -->
+      <small
+        class="error"
+        *ngIf="registerForm.hasError('passwordMismatch') && registerForm.touched"
+      >
+        Passwords do not match
+      </small>
+
+      <!-- Firebase error -->
+      <small class="error" *ngIf="firebaseError">
+        {{ firebaseError }}
+      </small>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        [disabled]="registerForm.invalid || loading"
+      >
+        {{ loading ? 'Registering...' : 'Register' }}
+      </button>
+    </form>
+
+    <p class="footer">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>

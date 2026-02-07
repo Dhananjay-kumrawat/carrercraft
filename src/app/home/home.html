@@ -1,0 +1,32 @@
+<div class="home-container">
+    <div class="home-card">
+      <h2>Job Application 📝</h2>
+      
+      <form (ngSubmit)="onSubmit()">
+  
+        <!-- Job Description -->
+        <div class="input-group">
+          <textarea
+            [(ngModel)]="jobDescription"
+            name="jobDescription"
+            placeholder="Enter job description"
+            required
+          ></textarea>
+        </div>
+  
+        <!-- File Upload -->
+        <div class="input-group">
+          <input type="file" (change)="onFileSelected($event)" />
+        </div>
+  
+        <!-- Display File Content Preview -->
+        <div *ngIf="fileContent">
+          <p><strong>File Content Preview:</strong></p>
+          <textarea [value]="fileContent" readonly></textarea>
+        </div>
+  
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+  
