@@ -1,5 +1,5 @@
 export const environmentgemini = {
     production: false,
-    GEMINI_API_KEY: 'PASTE_YOUR_KEY_HERE'
+    GEMINI_API_KEY: 'AIzaSyB0VGtx_kljdZFj3OD4ORRzpynL6AAPpho'
   };
   

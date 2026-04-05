@@ -13,19 +13,14 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 
 
 // Initialize Firebase
-// const app = initializeApp(firebaseConfig);
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // provideHttpClient(),
-    // importProvidersFrom([
-    //   // provideFirebaseApp(()=>initializeApp(firebaseConfig)),
-    //   // provideAuth(()=>getAuth())
-    //   provideFirebaseApp(() => initializeApp(environment.firebase)),
-    //   provideAuth(() => getAuth())
-    // ]),
+    provideHttpClient(),
+    
     importProvidersFrom(
       AngularFireModule.initializeApp(environment.firebase),
       AngularFireAuthModule
